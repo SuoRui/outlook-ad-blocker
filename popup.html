@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outlook Ad Blocker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="title">Outlook Ad Blocker</h1>
+          <p class="subtitle" id="statusText">已开启防护</p>
+        </div>
+      </div>
+      <label class="switch switch-lg" title="开启或关闭广告屏蔽">
+        <input type="checkbox" id="toggleEnabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">当前页面已屏蔽</span>
+        <strong class="stat-value" id="tabBlockedCount">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">累计已屏蔽</span>
+        <strong class="stat-value" id="totalBlockedCount">0</strong>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">拦截规则</h2>
+        <button class="link-btn" id="btnRescan" type="button" title="立即重新扫描当前 Outlook 页面">立即扫描</button>
+      </div>
+      <div class="option-list" id="optionList">
+        <label class="option-item">
+          <div class="option-info">
+            <span class="option-name">邮件列表原生广告</span>
+            <span class="option-desc">隐藏收件箱顶部伪装成邮件的 Ad / 广告项</span>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="toggleInline" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="option-item">
+          <div class="option-info">
+            <span class="option-name">右侧侧边栏广告</span>
+            <span class="option-desc">移除右侧广告栏并自动扩展阅读区宽度</span>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="toggleSidebar" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="option-item">
+          <div class="option-info">
+            <span class="option-name">Microsoft 365 推广横幅</span>
+            <span class="option-desc">隐藏去广告升级提示和订阅推广卡片</span>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="toggleUpsell" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="option-item">
+          <div class="option-info">
+            <span class="option-name">广告网络请求拦截</span>
+            <span class="option-desc">从网络层阻断常见广告域（仅限 Outlook）</span>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="toggleNetwork" />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <details class="advanced">
+      <summary class="advanced-summary">高级与调试选项</summary>
+      <div class="advanced-body">
+        <label class="option-item compact">
+          <div class="option-info">
+            <span class="option-name">调试高亮模式</span>
+            <span class="option-desc">用红框标记识别到的广告而非直接隐藏</span>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="toggleDebug" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <div class="custom-box">
+          <label class="custom-label" for="customSelectors">自定义 CSS 选择器（每行一条）</label>
+          <textarea
+            id="customSelectors"
+            rows="3"
+            placeholder="例如：&#10;.my-ad-banner&#10;[data-testid='custom-promo']"
+            spellcheck="false"
+          ></textarea>
+          <div class="custom-actions">
+            <span class="save-hint" id="saveHint"></span>
+            <button class="btn-secondary" id="btnSaveCustom" type="button">保存规则</button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <footer class="footer">
+      <span class="page-badge" id="pageIndicator">未检测到 Outlook 页面</span>
+      <button class="link-btn muted" id="btnResetStats" type="button">重置统计</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

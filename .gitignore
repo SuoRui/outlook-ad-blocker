@@ -1,0 +1,17 @@
+# Chrome unpacked extension generated cache
+_metadata/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Packaged extension artifacts & keys
+*.crx
+*.pem
+*.zip
+dist/
+node_modules/

@@ -1,0 +1,82 @@
+/* ============================================================================
+ * Outlook Ad Blocker - Static Anti-Flicker & Dynamic Enforcement Styles
+ * Only active when html[data-oab-enabled="true"] is set by content.js.
+ * ============================================================================ */
+
+/* 1. Dynamically tagged elements hidden by content.js */
+html[data-oab-enabled="true"]:not([data-oab-debug="true"]) [data-oab-hidden="true"] {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+/* 2. Debug mode: highlight detected ads instead of hiding them */
+html[data-oab-enabled="true"][data-oab-debug="true"] [data-oab-hidden="true"] {
+  outline: 2px dashed #e11d48 !important;
+  outline-offset: -2px !important;
+  background-color: rgba(225, 29, 72, 0.08) !important;
+  position: relative !important;
+}
+
+html[data-oab-enabled="true"][data-oab-debug="true"] [data-oab-hidden="true"]::after {
+  content: "OAB: " attr(data-oab-reason);
+  position: absolute !important;
+  top: 2px !important;
+  right: 4px !important;
+  z-index: 99999 !important;
+  background: #e11d48 !important;
+  color: #ffffff !important;
+  font-size: 10px !important;
+  line-height: 1.4 !important;
+  padding: 1px 6px !important;
+  border-radius: 3px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  pointer-events: none !important;
+}
+
+/* 3. Known Outlook Web static ad containers (sidebar & iframes) */
+html[data-oab-enabled="true"][data-oab-sidebar="true"]:not([data-oab-debug="true"]) iframe[id^="google_ads_iframe"],
+html[data-oab-enabled="true"][data-oab-sidebar="true"]:not([data-oab-debug="true"]) iframe[name^="google_ads_iframe"],
+html[data-oab-enabled="true"][data-oab-sidebar="true"]:not([data-oab-debug="true"]) iframe[src*="doubleclick.net"],
+html[data-oab-enabled="true"][data-oab-sidebar="true"]:not([data-oab-debug="true"]) iframe[src*="googlesyndication.com"],
+html[data-oab-enabled="true"][data-oab-sidebar="true"]:not([data-oab-debug="true"]) iframe[src*="adnxs.com"],
+html[data-oab-enabled="true"][data-oab-sidebar="true"]:not([data-oab-debug="true"]) iframe[src*="bingads"],
+html[data-oab-enabled="true"][data-oab-sidebar="true"]:not([data-oab-debug="true"]) iframe[title="Advertisement"],
+html[data-oab-enabled="true"][data-oab-sidebar="true"]:not([data-oab-debug="true"]) iframe[title="广告"],
+html[data-oab-enabled="true"][data-oab-sidebar="true"]:not([data-oab-debug="true"]) [aria-label="Advertisement"],
+html[data-oab-enabled="true"][data-oab-sidebar="true"]:not([data-oab-debug="true"]) [aria-label="广告"],
+html[data-oab-enabled="true"][data-oab-sidebar="true"]:not([data-oab-debug="true"]) [data-app-section="AdRail"],
+html[data-oab-enabled="true"][data-oab-sidebar="true"]:not([data-oab-debug="true"]) [data-app-section="RightRailAd"],
+html[data-oab-enabled="true"][data-oab-sidebar="true"]:not([data-oab-debug="true"]) .owa-ad-container,
+html[data-oab-enabled="true"][data-oab-sidebar="true"]:not([data-oab-debug="true"]) #owaadbar0,
+html[data-oab-enabled="true"][data-oab-sidebar="true"]:not([data-oab-debug="true"]) #owaadbar1,
+html[data-oab-enabled="true"][data-oab-sidebar="true"]:not([data-oab-debug="true"]) [id^="owaadbar"] {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+}
+
+/* 4. Known Outlook inline native ad containers */
+html[data-oab-enabled="true"][data-oab-inline="true"]:not([data-oab-debug="true"]) [data-testid="AdMessageItem"],
+html[data-oab-enabled="true"][data-oab-inline="true"]:not([data-oab-debug="true"]) [data-app-section="NativeAd"],
+html[data-oab-enabled="true"][data-oab-inline="true"]:not([data-oab-debug="true"]) .native-ad-container {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+}
+
+/* 5. Known Microsoft 365 / Ad-free upsell banners */
+html[data-oab-enabled="true"][data-oab-upsell="true"]:not([data-oab-debug="true"]) [data-app-section="UpsellBanner"],
+html[data-oab-enabled="true"][data-oab-upsell="true"]:not([data-oab-debug="true"]) [data-testid="UpsellBanner"],
+html[data-oab-enabled="true"][data-oab-upsell="true"]:not([data-oab-debug="true"]) a[href*="outlook.com/owa/?path=/options/premium"],
+html[data-oab-enabled="true"][data-oab-upsell="true"]:not([data-oab-debug="true"]) [aria-label="Upgrade to Microsoft 365 with Ad-free Outlook"] {
+  display: none !important;
+}
